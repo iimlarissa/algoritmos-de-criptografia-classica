@@ -12,10 +12,10 @@ class CipherScreen(ctk.CTkFrame):
         btn_back = style_button(
             self,
             "↩",
-            lambda: master.show_frame(self.back_screen)
+            lambda: master.show_frame(self.back_screen),
         )
         btn_back.configure(width=120, height=40, font=("Arial", 30))
-        btn_back.pack(anchor="nw", pady=10, padx=10)
+        btn_back.pack(anchor="nw", pady=20, padx=20)
         
         self.main_container = ctk.CTkFrame(self, fg_color="transparent")
         self.main_container.pack(expand=True, padx=50)
@@ -57,23 +57,28 @@ class CipherScreen(ctk.CTkFrame):
 
         normal_label(self.group_res, "Resultado:").pack(anchor="w", padx=5)
         self.result_box = text_box(self.group_res)
+        self.result_box.configure(state="disabled")
         self.result_box.pack(fill="x", pady=5)
+
+    def _update_result(self, content):
+        self.result_box.configure(state="normal")
+        self.result_box.delete("1.0", "end")
+        self.result_box.insert("end", content)
+        self.result_box.configure(state="disabled")
 
     def encrypt_text(self):
         text = self.entry_text.get("1.0", "end").strip()
         key = self.entry_key.get().strip()
 
         result = self.cipher.encrypt(text, self._parse_key(key))
-        self.result_box.delete("1.0", "end")
-        self.result_box.insert("end", result)
+        self._update_result(result)
 
     def decrypt_text(self):
         text = self.entry_text.get("1.0", "end").strip()
         key = self.entry_key.get().strip()
 
         result = self.cipher.decrypt(text, self._parse_key(key))
-        self.result_box.delete("1.0", "end")
-        self.result_box.insert("end", result)
+        self._update_result(result)
 
     def _parse_key(self, key):
         try:

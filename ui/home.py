@@ -19,8 +19,8 @@ class HomeScreen(ctk.CTkFrame):
         icon_label = ctk.CTkLabel(
             self.main_container,
             text="🔐",
-            font=("Inter", 60),
-            text_color=theme.COLOR_TEXT
+            font=("Segoe UI Emoji", 80),
+            text_color=theme.COLOR_ACCENT
         )
         icon_label.pack(pady=(20, 10))
 
