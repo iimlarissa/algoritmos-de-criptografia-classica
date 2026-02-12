@@ -8,7 +8,7 @@ def _pad_text(text: str, columns: int) -> str:
 
 
 def encrypt(text: str, key: int) -> str:
-    columns = key
+    columns = len(key)
     text = _pad_text(text, columns)
     rows = len(text) // columns
 
