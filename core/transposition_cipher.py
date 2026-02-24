@@ -2,18 +2,17 @@ import math
 
 
 def _pad_text(text: str, columns: int) -> str:
-    rows = math.ceil(len(text) / columns)
-    padding = rows * columns - len(text)
+    padding = (-len(text)) % columns
     return text + ("X" * padding)
 
 
-def encrypt(text: str, key: int) -> str:
+def encrypt(text: str, key: str) -> str:
     columns = len(key)
     text = _pad_text(text, columns)
     rows = len(text) // columns
 
     result = []
-
+    
     for col in range(columns):
         for row in range(rows):
             result.append(text[row * columns + col])
@@ -21,8 +20,8 @@ def encrypt(text: str, key: int) -> str:
     return "".join(result)
 
 
-def decrypt(text: str, key: int) -> str:
-    columns = key
+def decrypt(text: str, key: str) -> str:
+    columns = len(key)
     rows = len(text) // columns
 
     matrix = [""] * len(text)

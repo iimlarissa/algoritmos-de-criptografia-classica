@@ -4,7 +4,7 @@ def _shift_char(char: str, key: int) -> str:
 
     start = 65 if char.isupper() else 97
     shifted = start + ((ord(char) - start + key) % 26)
-
+                        
     return chr(shifted)
 
 

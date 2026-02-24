@@ -1,14 +1,15 @@
 import customtkinter as ctk
 
-ctk.set_appearance_mode("dark")
+ctk.set_appearance_mode("light")
 
 # Cores
-COLOR_BG = "#1A1B1E"
-COLOR_PRIMARY = "#2D5A53"
-COLOR_ACCENT = "#4DB6AC"
+COLOR_BG = "#000029"
+COLOR_CARD = "#CCD3FB"
+COLOR_PRIMARY = "#000051"
+COLOR_ACCENT = "#173DED"
 COLOR_TEXT_MAIN = "#E0E0E0"
-COLOR_TEXT_DIM = "#9E9E9E"
-COLOR_BORDER = "#3F444C"
+COLOR_TEXT_DIM = "#000029"
+
 
 # Fontes
 TITLE_FONT = ("Segoe UI", 24, "bold")
@@ -16,19 +17,17 @@ LABEL_FONT = ("Segoe UI", 16, "bold")
 BUTTON_FONT = ("Segoe UI", 16, "bold")
 
 # Botão padrão
-def style_button(master, text, command, primary=True):
+def style_button(master, text, command):
     return ctk.CTkButton(
         master,
         text=text,
         command=command,
         width=300,
         height=45,
-        corner_radius=8,
+        corner_radius=12,
         font=BUTTON_FONT,
-        fg_color=COLOR_PRIMARY if primary else "transparent",
+        fg_color=COLOR_PRIMARY,
         hover_color=COLOR_ACCENT,
-        border_width=0 if primary else 1,
-        border_color=COLOR_ACCENT,
         text_color=COLOR_TEXT_MAIN
     )
 
@@ -38,16 +37,16 @@ def title_label(master, text):
         master,
         text=text,
         font=TITLE_FONT,
-        text_color=COLOR_ACCENT
+        text_color=COLOR_PRIMARY
     )
 
 # Label de texto
-def normal_label(master, text, dim=False):
+def normal_label(master, text):
     return ctk.CTkLabel(
         master,
         text=text,
         font=LABEL_FONT,
-        text_color=COLOR_TEXT_DIM if dim else COLOR_TEXT_MAIN
+        text_color=COLOR_ACCENT
     )
 
 # Caixa de texto padrão
@@ -57,11 +56,11 @@ def text_box(master):
         width=500,
         height=100,
         font=("Consolas", 14),
-        corner_radius=8,
-        border_width=2,
-        border_color=COLOR_BORDER,
-        fg_color="#25262B",
-        text_color=COLOR_TEXT_MAIN
+        corner_radius=12,
+        ##border_width=2,
+        ##border_color=COLOR_ACCENT,
+        fg_color=COLOR_CARD,
+        text_color=COLOR_PRIMARY
     )
 
 # Campo de chave padrão
@@ -72,9 +71,9 @@ def key_entry(master):
         height=40,
         placeholder_text="Insira a chave aqui...",
         font=("Consolas", 14),
-        corner_radius=8,
-        border_width=2,
-        border_color=COLOR_BORDER,
-        fg_color="#25262B",
-        text_color=COLOR_TEXT_MAIN
+        corner_radius=12,
+        border_width=0,
+        ##border_color=COLOR_ACCENT,
+        fg_color=COLOR_CARD,
+        text_color=COLOR_PRIMARY
     )

@@ -17,14 +17,17 @@ class CipherScreen(ctk.CTkFrame):
         btn_back.configure(width=120, height=40, font=("Arial", 30))
         btn_back.pack(anchor="nw", pady=20, padx=20)
         
-        self.main_container = ctk.CTkFrame(self, fg_color="transparent")
-        self.main_container.pack(expand=True, padx=50)
-
-        title = title_label(self.main_container, title_text)
+        self.card = ctk.CTkFrame(
+            self,
+            fg_color="transparent"
+        )
+        self.card.pack(expand=True, padx=70, pady=70)
+        
+        title = title_label(self.card, title_text)
         title.pack(pady=(0, 20))
 
         #2 Grupo: Texto claro
-        self.group_text = ctk.CTkFrame(self.main_container, fg_color="transparent")
+        self.group_text = ctk.CTkFrame(self.card, fg_color="transparent")
         self.group_text.pack(pady=10, fill="x")
 
         normal_label(self.group_text, "Texto Claro:").pack(anchor="w", padx=5)
@@ -32,15 +35,15 @@ class CipherScreen(ctk.CTkFrame):
         self.entry_text.pack(fill="x", pady=5)
 
         # Chave
-        self.group_key = ctk.CTkFrame(self.main_container, fg_color="transparent")
+        self.group_key = ctk.CTkFrame(self.card, fg_color="transparent")
         self.group_key.pack(pady=10, fill="x")
 
-        normal_label(self.group_key, "Chave:").pack(anchor="w", padx=5)
+        normal_label(self.group_key, "Chave:").pack(side="left",anchor="w", padx=5)
         self.entry_key = key_entry(self.group_key)
-        self.entry_key.pack(fill="x", pady=5)
+        self.entry_key.pack(side="right", fill="x", pady=5)
 
         #Container de Botões
-        self.button_container = ctk.CTkFrame(self.main_container, fg_color="transparent")
+        self.button_container = ctk.CTkFrame(self.card, fg_color="transparent")
         self.button_container.pack(pady=20)
 
         btn_encrypt = style_button(self.button_container, "Criptografar", self.encrypt_text)
@@ -52,7 +55,7 @@ class CipherScreen(ctk.CTkFrame):
         btn_decrypt.pack(side="right", padx=10)
 
         #5 Grupo: Resultado
-        self.group_res = ctk.CTkFrame(self.main_container, fg_color="transparent")
+        self.group_res = ctk.CTkFrame(self.card, fg_color="transparent")
         self.group_res.pack(pady=10, fill="x")
 
         normal_label(self.group_res, "Resultado:").pack(anchor="w", padx=5)
@@ -70,18 +73,18 @@ class CipherScreen(ctk.CTkFrame):
         text = self.entry_text.get("1.0", "end").strip()
         key = self.entry_key.get().strip()
 
-        result = self.cipher.encrypt(text, self._parse_key(key))
+        result = self.cipher.encrypt(text, key)
         self._update_result(result)
 
     def decrypt_text(self):
         text = self.entry_text.get("1.0", "end").strip()
         key = self.entry_key.get().strip()
 
-        result = self.cipher.decrypt(text, self._parse_key(key))
+        result = self.cipher.decrypt(text, key)
         self._update_result(result)
 
-    def _parse_key(self, key):
+    """def _parse_key(self, key):
         try:
             return int(key)
         except ValueError:
-            return key
+            return key"""

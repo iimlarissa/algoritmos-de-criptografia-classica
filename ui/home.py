@@ -13,24 +13,20 @@ class HomeScreen(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master, fg_color="transparent")
         
-        self.main_container = ctk.CTkFrame(self, fg_color="transparent")
-        self.main_container.pack(expand=True, padx=50)
-
-        icon_label = ctk.CTkLabel(
-            self.main_container,
-            text="🔐",
-            font=("Segoe UI Emoji", 80),
-            text_color=theme.COLOR_ACCENT
+        self.card = ctk.CTkFrame(
+            self,
+            fg_color="transparent"
         )
-        icon_label.pack(pady=(20, 10))
+        self.card.pack(expand=True, padx=70, pady=70)
 
         title = title_label(
-            self.main_container,
+            self.card,
             "Escolha uma cifra clássica para criptografar ou descriptografar mensagens"
-        ).pack(pady=(0, 30))
+        )
+        title.pack(pady=(20, 30))
 
         btn_caesar = style_button (
-            self.main_container,
+            self.card,
             text="Cifra de Substituição - César",
             command=lambda: master.show_frame(
                 CipherScreen, 
@@ -42,7 +38,7 @@ class HomeScreen(ctk.CTkFrame):
         btn_caesar.pack(pady=10)
 
         btn_columnar = style_button(
-            self.main_container,
+            self.card,
             text="Cifra de Transposição - Colunar",
             command=lambda: master.show_frame(
                 CipherScreen, 
@@ -54,7 +50,7 @@ class HomeScreen(ctk.CTkFrame):
         btn_columnar.pack(pady=10)
 
         btn_xor = style_button(
-            self.main_container,
+            self.card,
             text="Cifra XOR",
             command=lambda: master.show_frame(
                 CipherScreen, 
