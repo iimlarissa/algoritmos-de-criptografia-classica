@@ -71,20 +71,20 @@ class CipherScreen(ctk.CTkFrame):
 
     def encrypt_text(self):
         text = self.entry_text.get("1.0", "end").strip()
-        key = self.entry_key.get().strip()
+        key = self._parse_key(self.entry_key.get().strip())
 
         result = self.cipher.encrypt(text, key)
         self._update_result(result)
 
     def decrypt_text(self):
         text = self.entry_text.get("1.0", "end").strip()
-        key = self.entry_key.get().strip()
+        key = self._parse_key(self.entry_key.get().strip())
 
         result = self.cipher.decrypt(text, key)
         self._update_result(result)
 
-    """def _parse_key(self, key):
+    def _parse_key(self, key):
         try:
             return int(key)
         except ValueError:
-            return key"""
+            return key
